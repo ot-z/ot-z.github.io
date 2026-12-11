@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloudary 数据看板 · 林舟</title>
+<meta name="description" content="重构一家 SaaS 公司的核心数据后台,把 7 步取数流程压缩到 2 步,日活提升 34%。">
+<meta property="og:title" content="Cloudary 数据看板 · 林舟">
+<meta property="og:description" content="重构一家 SaaS 公司的核心数据后台,把 7 步取数流程压缩到 2 步,日活提升 34%。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%237c6cff'/%3E%3Ctext x='32' y='45' font-size='34' font-weight='700' font-family='sans-serif' fill='%23ffffff' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<nav class="top" id="nav">
+  <a class="logo" href="../index.html">LIN ZHOU</a>
+  <div class="nav-links">
+      <a href="../index.html#about">关于</a>
+      <a href="../blog/index.html">博客</a>
+      <a href="../projects/index.html" class="active">项目</a>
+      <a href="../resume.html">简历</a>
+      <a href="../skills.html">技能</a>
+  </div>
+</nav>
+
+<div class="page-head narrow">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">首页</a> / <a href="index.html">项目</a></div>
+  </div>
+</div>
+<article class="article">
+  <div class="article-head">
+    <h1>Cloudary 数据看板</h1>
+    <div class="article-meta"><div class="tags"><span class="chip">SaaS</span><span class="chip">数据可视化</span><span class="chip">产品设计</span></div></div>
+  </div>
+  <div style="display:grid;gap:10px;margin:26px 0 8px;padding:20px 24px;border:1px solid var(--line);border-radius:16px;background:var(--card);font-size:.9rem;"><div><span style="color:var(--dim);display:inline-block;min-width:64px;font-size:.78rem;letter-spacing:.1em;">角色</span>产品设计 / 前端</div><div><span style="color:var(--dim);display:inline-block;min-width:64px;font-size:.78rem;letter-spacing:.1em;">时间</span>2025.03 — 2025.09</div><div><span style="color:var(--dim);display:inline-block;min-width:64px;font-size:.78rem;letter-spacing:.1em;">技术栈</span>React, TypeScript, D3, DuckDB</div></div>
+  <div class="prose reveal" style="margin-top:32px;"><h2>背景</h2>
+<p>Cloudary 是一款面向中小企业的经营分析工具。用户每天的工作是“看数”和“导出报表”,但原产品的取数路径长达 7 步:选数据源 → 选指标 → 选维度 → 选时间范围 → 选筛选条件 → 预览 → 导出。</p>
+<p>用户访谈里出现频率最高的一句话是:<strong>“我知道数据在哪,但我每次都要点六下。”</strong></p>
+<h2>我做了什么</h2>
+<h3>1. 把路径从“向导”改成“查询”</h3>
+<p>原来的流程是一个线性向导,每一步的选项都依赖上一步。问题是,熟练用户根本不需要向导 —— 他们脑子里已经有完整的查询条件。</p>
+<p>我把它改成了单页的查询构建器:</p>
+<ul><li>左侧是字段树,拖拽即可加入</li><li>中间是实时预览,任何改动 200ms 内刷新</li><li>顶部是一行可读的查询语句,比如「近 30 天 / 按渠道 / 客单价」</li></ul>
+<p>关键决策是<strong>允许用户直接编辑那行查询语句</strong>。这不是给工程师用的,而是给熟练用户一个“跳过 UI 的出口”。</p>
+<h3>2. 把常用查询变成资产</h3>
+<p>新手仍然需要引导,所以保留了模板化入口:系统根据用户最近 7 天的查询行为,自动生成 3 个“你可能想看的”快捷入口。</p>
+<p>上线后的数据:</p>
+<table><thead><tr><th>指标</th><th>改版前</th><th>改版后</th><th>变化</th></tr></thead><tbody><tr><td>日活用户</td><td>1,240</td><td>1,662</td><td>+34%</td></tr><tr><td>平均取数步数</td><td>7.0</td><td>2.1</td><td>−70%</td></tr><tr><td>报表导出次数/人</td><td>1.8</td><td>2.6</td><td>+44%</td></tr><tr><td>取数失败率</td><td>12%</td><td>3%</td><td>−9pt</td></tr></tbody></table>
+<h3>3. 性能是体验的一部分</h3>
+<p>看板最大的性能陷阱是“指标一多就卡”。原来的实现是每个图表独立请求,20 个图表就是 20 个请求。</p>
+<p>重构后在浏览器侧用 DuckDB WASM 做一次聚合,图表从同一份结果集里取数,首屏时间从 3.8s 降到 1.2s。</p>
+<pre><code class="language-ts">const result = await db.query(`
+  SELECT channel, sum(amount) AS revenue
+  FROM read_parquet(&#x27;${dataset}&#x27;)
+  WHERE ts BETWEEN &#x27;${from}&#x27; AND &#x27;${to}&#x27;
+  GROUP BY channel
+`);</code></pre>
+<h2>踩过的坑</h2>
+<ul><li><strong>过度实时</strong>:第一版做了 WebSocket 实时刷新,结果用户抱怨“数字一直跳,没法截图汇报”。改成了手动刷新 + 时间戳。</li><li><strong>图表太多</strong>:上线时默认展示 12 个图表,后来砍到 4 个,其余的进“添加图表”面板。首次访问的留存反而提升。</li><li><strong>权限设计太细</strong>:一开始做到字段级权限,导致配置成本极高。后来收敛到“数据集级”,用视图解决特殊场景。</li></ul>
+<h2>结果</h2>
+<p>改版后 3 个月,客户续费率从 78% 提升到 86%。更直接的反馈来自一次客户拜访 —— 对方的运营主管说:“现在我可以边开会边改条件了。”</p>
+<p>这大概就是我想要的效果:工具退到后面,让人专注于判断。</p></div>
+  <p style="margin-top:26px"><a class="btn btn-ghost" href="#" target="_blank" rel="noopener">访问项目 ↗</a></p>
+</article>
+<div style="height:60px"></div>
+
+<footer class="bottom">
+  <div class="footer-inner">
+    <span>© 2026 林舟</span>
+    <span>Built from Markdown</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
+    var pb = document.getElementById('progress');
+    if (pb) {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    // 进度条:HTML 里已有最终宽度,进入视口前先归零,再动画展开
+    document.querySelectorAll('.bar i').forEach(function (b) {
+      var r = b.getBoundingClientRect();
+      if (r.top > window.innerHeight) {
+        b.style.transition = 'none';
+        b.style.width = '0%';
+        requestAnimationFrame(function () { b.style.transition = ''; });
+      }
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.bar i').forEach(function (b, ix) {
+          setTimeout(function () { b.style.width = (b.dataset.w || 0) + '%'; }, 120 + ix * 110);
+        });
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el, i) {
+      el.style.transitionDelay = ((i % 4) * 70) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    document.querySelectorAll('.bar i').forEach(function (b) { b.style.width = (b.dataset.w || 0) + '%'; });
+  }
+
+  document.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  document.querySelectorAll('.prose pre').forEach(function (pre) {
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = '复制';
+    btn.addEventListener('click', function () {
+      var code = pre.querySelector('code');
+      var text = code ? code.innerText : '';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = '已复制';
+          setTimeout(function () { btn.textContent = '复制'; }, 1400);
+        });
+      }
+    });
+    pre.appendChild(btn);
+  });
+})();
+</script>
+
+</body>
+</html>

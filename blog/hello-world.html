@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重新开始写博客 · 林舟</title>
+<meta name="description" content="停更两年之后,我还是把博客捡起来了。这篇说说为什么,以及我打算怎么写。">
+<meta property="og:title" content="重新开始写博客 · 林舟">
+<meta property="og:description" content="停更两年之后,我还是把博客捡起来了。这篇说说为什么,以及我打算怎么写。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%237c6cff'/%3E%3Ctext x='32' y='45' font-size='34' font-weight='700' font-family='sans-serif' fill='%23ffffff' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<nav class="top" id="nav">
+  <a class="logo" href="../index.html">LIN ZHOU</a>
+  <div class="nav-links">
+      <a href="../index.html#about">关于</a>
+      <a href="../blog/index.html" class="active">博客</a>
+      <a href="../projects/index.html">项目</a>
+      <a href="../resume.html">简历</a>
+      <a href="../skills.html">技能</a>
+  </div>
+</nav>
+
+<div class="page-head narrow">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">首页</a> / <a href="index.html">博客</a></div>
+  </div>
+</div>
+<article class="article">
+  <div class="article-head">
+    <h1>重新开始写博客</h1>
+    <div class="article-meta"><span>2026 年 12 月 11 日</span><span class="sep">·</span><div class="tags"><span class="chip">随笔</span><span class="chip">写作</span></div></div>
+  </div>
+  <div class="prose reveal"><p>上一次认真写博客是 2024 年。那之后工作忙起来,文档写了几百页,博客却一篇没动。有意思的是,文档写得越多,越觉得自己“没什么可说的”—— 因为大部分想法都变成了内部文档,发不出去。</p>
+<h2>为什么还是想写</h2>
+<p>三个原因。</p>
+<p>第一,<strong>写作是思考的终点</strong>。一个方案在脑子里感觉是通的,写出来才发现第三段就绕不过去了。这个过程没有捷径。</p>
+<p>第二,<strong>公开的东西才算数</strong>。放在本地笔记里的东西会烂掉,发出来的东西会被别人读到、被未来的自己读到。</p>
+<p>第三,我想有一个不被任何平台规则约束的地方。不追热点,不迎合推荐,只写自己真的想清楚的事。</p>
+<blockquote><p>写博客最好的时间是五年前,其次是现在。这句话被说烂了,但确实是真的。</p></blockquote>
+<h2>打算怎么写</h2>
+<p>我给自己定了三条很朴素的规矩:</p>
+<ul><li><strong>不追数量</strong>。一个月一篇就够,前提是这篇真的想清楚了。</li><li><strong>写具体的过程</strong>。不写“设计系统很重要”,而写“我们为什么把按钮的圆角从 8px 改回 6px”。</li><li><strong>保留失败的部分</strong>。只写成功案例的博客没有参考价值。</li></ul>
+<h2>这个博客是怎么搭的</h2>
+<p>技术选型上我选了最笨的方案:Markdown 文件 + 一个不到 800 行的 Python 脚本,零第三方依赖,构建一次不到一秒。</p>
+<pre><code class="language-bash">python build.py           # 生成 dist/
+python build.py --serve   # 本地预览</code></pre>
+<p>没有数据库,没有后台,没有 SSR。想加一篇文章,就在 <code>content/posts/</code> 里新建一个 <code>.md</code> 文件,写点内容,跑一遍构建。</p>
+<p>这套东西的上限很低,但对我够用,而且十年后它大概率还能跑 —— 这比什么都重要。</p>
+<p>先写到这。下篇见。</p></div>
+  <div class="pager"><span></span><a class="next" href="design-system.html"><div class="dir">上一篇(更早) →</div><div class="ttl">设计系统不是组件库</div></a></div>
+</article>
+<div style="height:60px"></div>
+
+<footer class="bottom">
+  <div class="footer-inner">
+    <span>© 2026 林舟</span>
+    <span>Built from Markdown</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
+    var pb = document.getElementById('progress');
+    if (pb) {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    // 进度条:HTML 里已有最终宽度,进入视口前先归零,再动画展开
+    document.querySelectorAll('.bar i').forEach(function (b) {
+      var r = b.getBoundingClientRect();
+      if (r.top > window.innerHeight) {
+        b.style.transition = 'none';
+        b.style.width = '0%';
+        requestAnimationFrame(function () { b.style.transition = ''; });
+      }
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.bar i').forEach(function (b, ix) {
+          setTimeout(function () { b.style.width = (b.dataset.w || 0) + '%'; }, 120 + ix * 110);
+        });
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el, i) {
+      el.style.transitionDelay = ((i % 4) * 70) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    document.querySelectorAll('.bar i').forEach(function (b) { b.style.width = (b.dataset.w || 0) + '%'; });
+  }
+
+  document.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  document.querySelectorAll('.prose pre').forEach(function (pre) {
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = '复制';
+    btn.addEventListener('click', function () {
+      var code = pre.querySelector('code');
+      var text = code ? code.innerText : '';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = '已复制';
+          setTimeout(function () { btn.textContent = '复制'; }, 1400);
+        });
+      }
+    });
+    pre.appendChild(btn);
+  });
+})();
+</script>
+
+</body>
+</html>

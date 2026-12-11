@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>克制的动效:我一直在用的三条规则 · 林舟</title>
+<meta name="description" content="动效用得好是润滑,用不好是噪音。这篇是我在项目里反复验证过的三条判断标准。">
+<meta property="og:title" content="克制的动效:我一直在用的三条规则 · 林舟">
+<meta property="og:description" content="动效用得好是润滑,用不好是噪音。这篇是我在项目里反复验证过的三条判断标准。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%237c6cff'/%3E%3Ctext x='32' y='45' font-size='34' font-weight='700' font-family='sans-serif' fill='%23ffffff' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<nav class="top" id="nav">
+  <a class="logo" href="../index.html">LIN ZHOU</a>
+  <div class="nav-links">
+      <a href="../index.html#about">关于</a>
+      <a href="../blog/index.html" class="active">博客</a>
+      <a href="../projects/index.html">项目</a>
+      <a href="../resume.html">简历</a>
+      <a href="../skills.html">技能</a>
+  </div>
+</nav>
+
+<div class="page-head narrow">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">首页</a> / <a href="index.html">博客</a></div>
+  </div>
+</div>
+<article class="article">
+  <div class="article-head">
+    <h1>克制的动效:我一直在用的三条规则</h1>
+    <div class="article-meta"><span>2026 年 10 月 15 日</span><span class="sep">·</span><div class="tags"><span class="chip">动效</span><span class="chip">CSS</span><span class="chip">交互</span></div></div>
+  </div>
+  <div class="prose reveal"><p>我不太喜欢“炫酷”这个词。动效的价值不在于让人注意到它,而在于让人注意不到它 —— 你只觉得这个界面“顺”,但说不上来为什么。</p>
+<p>下面三条是我这几年一直在用的判断标准。</p>
+<h2>规则一:动效只解释空间关系</h2>
+<p>一个元素出现、消失、移动,动效的唯一职责是告诉用户<strong>“它从哪来、到哪去”</strong>。</p>
+<p>符合这条的动效:</p>
+<ul><li>弹窗从触发按钮的方向展开</li><li>列表项插入时推挤下方内容(而不是直接闪现)</li><li>页面切换时新旧内容的方向一致</li></ul>
+<p>不符合这条的:</p>
+<ul><li>卡片悬停时旋转 5 度</li><li>按钮点击时有波纹扩散 + 缩放 + 颜色渐变三重叠加</li><li>任何“加载完成要庆祝一下”的动画</li></ul>
+<h2>规则二:时长跟着距离走,但不超过 400ms</h2>
+<p>我用的经验值:</p>
+<table><thead><tr><th>场景</th><th>时长</th><th>缓动</th></tr></thead><tbody><tr><td>微交互(悬停、按下)</td><td>120—160ms</td><td><code>ease-out</code></td></tr><tr><td>元素进出(淡入、滑入)</td><td>200—280ms</td><td><code>cubic-bezier(.22,1,.36,1)</code></td></tr><tr><td>页面级转场</td><td>320—400ms</td><td><code>cubic-bezier(.22,1,.36,1)</code></td></tr><tr><td>需要解释路径的移动</td><td>480ms 以内</td><td>同上</td></tr></tbody></table>
+<p>超过 400ms 的动效,用户就开始觉得“卡”了 —— 哪怕它其实很顺滑。人感知的阈值比我们以为的低得多。</p>
+<pre><code class="language-css">.card {
+  transition: transform .25s cubic-bezier(.22, 1, .36, 1),
+              box-shadow .25s cubic-bezier(.22, 1, .36, 1);
+}
+.card:hover { transform: translateY(-6px); }</code></pre>
+<h2>规则三:一定要能被关掉</h2>
+<p>这一条最容易被忽略。</p>
+<pre><code class="language-css">@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}</code></pre>
+<p>十几行代码,照顾的是前庭功能障碍的用户 —— 他们看到视差和大幅位移会真的头晕甚至恶心。这不是“少数人”,比例大约在 1% 左右,而且往往是你最不想劝退的那批用户。</p>
+<blockquote><p>一个动效如果关掉之后界面就“看不懂了”,那说明它承担了本该由布局承担的信息职责。</p></blockquote>
+<h2>一个自检方法</h2>
+<p>做完动效之后,把它放慢到 10% 速度看一遍。如果慢放的时候你发现有些元素“莫名其妙地飘了一下”,那去掉它。</p>
+<p>用户不会分析你的动效,他们只会记住一种模糊的感觉:这个产品是利落,还是黏糊。</p>
+<hr>
+<p>顺带说一句:上面三条对滚动动画同样适用。那些“滚动到视口才淡入”的效果,做得好的话是加分项,做得差的话(元素在视口里闪一下才出现)就是减分项。稳妥的做法是初始状态只做很小的位移,比如 24px,而不是从屏幕外面飞进来。</p></div>
+  <div class="pager"><a href="design-system.html"><div class="dir">← 下一篇(更新)</div><div class="ttl">设计系统不是组件库</div></a><span></span></div>
+</article>
+<div style="height:60px"></div>
+
+<footer class="bottom">
+  <div class="footer-inner">
+    <span>© 2026 林舟</span>
+    <span>Built from Markdown</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
+    var pb = document.getElementById('progress');
+    if (pb) {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    // 进度条:HTML 里已有最终宽度,进入视口前先归零,再动画展开
+    document.querySelectorAll('.bar i').forEach(function (b) {
+      var r = b.getBoundingClientRect();
+      if (r.top > window.innerHeight) {
+        b.style.transition = 'none';
+        b.style.width = '0%';
+        requestAnimationFrame(function () { b.style.transition = ''; });
+      }
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.bar i').forEach(function (b, ix) {
+          setTimeout(function () { b.style.width = (b.dataset.w || 0) + '%'; }, 120 + ix * 110);
+        });
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el, i) {
+      el.style.transitionDelay = ((i % 4) * 70) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    document.querySelectorAll('.bar i').forEach(function (b) { b.style.width = (b.dataset.w || 0) + '%'; });
+  }
+
+  document.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  document.querySelectorAll('.prose pre').forEach(function (pre) {
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = '复制';
+    btn.addEventListener('click', function () {
+      var code = pre.querySelector('code');
+      var text = code ? code.innerText : '';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = '已复制';
+          setTimeout(function () { btn.textContent = '复制'; }, 1400);
+        });
+      }
+    });
+    pre.appendChild(btn);
+  });
+})();
+</script>
+
+</body>
+</html>
