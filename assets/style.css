@@ -155,6 +155,9 @@ h1.display{
   background:linear-gradient(110deg,#fff,#a99bff);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
+.avatar img{
+  width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;
+}
 @keyframes spin-rev{to{transform:rotate(-360deg);}}
 
 /* ---------- cards / grids ---------- */

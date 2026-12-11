@@ -49,6 +49,8 @@
 <p>我把它改成了单页的查询构建器:</p>
 <ul><li>左侧是字段树,拖拽即可加入</li><li>中间是实时预览,任何改动 200ms 内刷新</li><li>顶部是一行可读的查询语句,比如「近 30 天 / 按渠道 / 客单价」</li></ul>
 <p>关键决策是<strong>允许用户直接编辑那行查询语句</strong>。这不是给工程师用的,而是给熟练用户一个“跳过 UI 的出口”。</p>
+<p><img src="../assets/img/example.png" alt="重构后的查询构建器:左侧字段树,中间实时预览" loading="lazy"></p>
+<p><em>上图是改版后的查询构建器示意(示例配图,替换成真实截图即可)。</em></p>
 <h3>2. 把常用查询变成资产</h3>
 <p>新手仍然需要引导,所以保留了模板化入口:系统根据用户最近 7 天的查询行为,自动生成 3 个“你可能想看的”快捷入口。</p>
 <p>上线后的数据:</p>
@@ -56,7 +58,7 @@
 <h3>3. 性能是体验的一部分</h3>
 <p>看板最大的性能陷阱是“指标一多就卡”。原来的实现是每个图表独立请求,20 个图表就是 20 个请求。</p>
 <p>重构后在浏览器侧用 DuckDB WASM 做一次聚合,图表从同一份结果集里取数,首屏时间从 3.8s 降到 1.2s。</p>
-<p><img src="C:\Users\ZLYLF\AppData\Roaming\marktext_specialedition\images\2026-12-11-21-17-21-image.png" alt="" loading="lazy"></p>
+<p><img src="../assets/img/2026-12-11-21-17-21-image.png" alt="" loading="lazy"></p>
 <pre><code class="language-ts">const result = await db.query(`
   SELECT channel, sum(amount) AS revenue
   FROM read_parquet(&#x27;${dataset}&#x27;)
