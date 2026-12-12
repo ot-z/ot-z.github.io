@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloudary 数据后台重构 · Nova</title>
+<meta name="description" content="用 Nova 重构 30 个核心页面的体验,交付周期缩短 5 天,交互一致性投诉归零。">
+<meta property="og:title" content="Cloudary 数据后台重构 · Nova">
+<meta property="og:description" content="用 Nova 重构 30 个核心页面的体验,交付周期缩短 5 天,交互一致性投诉归零。">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%237c6cff'/%3E%3Ctext x='32' y='45' font-size='34' font-weight='700' font-family='sans-serif' fill='%23ffffff' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/topic.css">
+</head>
+<body class="topic">
+<div class="progress" id="progress"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<nav class="top" id="nav">
+  <a class="logo" href="../../nova/index.html">NOVA</a>
+  <div class="nav-links">
+      <a href="../../nova/index.html">概览</a>
+      <a href="../../nova/docs/index.html">文档</a>
+      <a href="../../nova/blog/index.html">博客</a>
+      <a href="../../nova/cases/index.html" class="active">案例</a>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;">
+      <a class="nav-repo" href="https://github.com/ot-z" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="nav-back" href="../../index.html">← 返回主页</a>
+  </div>
+</nav>
+
+<div class="page-head narrow">
+  <div class="wrap">
+    <div class="crumb"><a href="../../nova/index.html">Nova</a> / <a href="index.html">案例</a></div>
+  </div>
+</div>
+<article class="article">
+  <div class="article-head">
+    <h1>Cloudary 数据后台重构</h1>
+    <div class="article-meta"><span>Cloudary</span><span class="sep">·</span><span>2025 年 9 月 1 日</span><span class="sep">·</span><span class="metric" style="color:var(--accent);font-family:var(--mono);font-size:.8rem;">设计稿到上线 12 天 → 7 天</span><div class="tags"><span class="chip">SaaS</span><span class="chip">中后台</span><span class="chip">数据可视化</span></div></div>
+  </div>
+  <div class="prose reveal"><h2>背景</h2>
+<p>Cloudary 是一款经营分析工具,4 个模块、约 30 个核心页面。接入 Nova 之前,团队有 3 个设计师、5 个前端,设计稿和实现之间长期存在 20% 左右的偏差。</p>
+<p>最典型的问题是同一种卡片在 5 个页面里有 5 种内边距,用户在不同模块之间切换会有轻微的“错位感”,说不上来但能感觉到。</p>
+<h2>做法</h2>
+<h3>1. 先做 Token 对齐,再动页面</h3>
+<p>没有先改页面,而是先花两周把 Figma 里的颜色、间距、圆角全部收敛到 Nova 的 Token。</p>
+<p>这一步没有产生任何可见成果,是整件事里最难推动的两周。但事后来看,如果跳过这一步直接改组件,后面每一次调整都会退回到“改 30 个页面”的循环里。</p>
+<h3>2. 按页面类型分批,不按模块</h3>
+<p>第一批选了 6 个“列表 + 详情”结构的页面。这 6 个页面用到的组件高度重合,一周内完成,立刻能验证组件是否够用。</p>
+<p>第二批是表单页,暴露出 <code>Field</code> 系列缺失 —— 这也直接促成了 0.9 版本的方向。</p>
+<p>第三批是图表页,这部分 Nova 不覆盖,只统一了容器和间距。</p>
+<h3>3. 建立偏差检查</h3>
+<p>CI 里加了一条:如果新增的 CSS 里出现十六进制颜色值,PR 直接失败。</p>
+<p>这条规则第一周被触发了 23 次,第三周降到 4 次,一个月后基本不再出现。</p>
+<h2>结果</h2>
+<table><thead><tr><th>指标</th><th>接入前</th><th>接入后</th></tr></thead><tbody><tr><td>设计稿到上线</td><td>12 天</td><td>7 天</td></tr><tr><td>设计还原度(走查通过率)</td><td>81%</td><td>97%</td></tr><tr><td>新增页面前端工时</td><td>2.5 人日</td><td>1.2 人日</td></tr><tr><td>“视觉不一致”类反馈</td><td>每月 7 条</td><td>0 条</td></tr><tr><td>首屏 CSS 体积</td><td>46 KB</td><td>24 KB</td></tr></tbody></table>
+<p>CSS 体积减半是个意外收获。原来每个页面都自带一套样式,收敛到一套组件后,重复的样式被压掉了。</p>
+<h2>遗留问题</h2>
+<p>Nova 没有解决<strong>空状态和错误态</strong>的统一问题。30 个页面里有 14 种不同的“加载失败”提示,措辞和样式各不相同。</p>
+<p>这类“非理想状态”是设计系统最容易漏掉的部分,也是最影响产品专业感的部分。0.9 之后的计划里,我们把它单独立了一个模块:模式库(Patterns)。</p>
+<blockquote><p>用户不会因为按钮圆角不一致而投诉,但会因为“加载失败”的提示语莫名其妙而失去信任。</p></blockquote></div>
+  <div class="pager" style="grid-template-columns:1fr;">
+    <a href="index.html"><div class="dir">← 返回案例列表</div>
+    <div class="ttl">Nova · 案例</div></a>
+  </div>
+</article>
+<div style="height:60px"></div>
+
+<footer class="bottom">
+  <div class="footer-inner">
+    <span>© 2026 Nova</span>
+    <span><a href="../../index.html" style="color:var(--muted)">个人主页</a> · 由 Markdown 构建</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
+    var pb = document.getElementById('progress');
+    if (pb) {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    // 进度条:HTML 里已有最终宽度,进入视口前先归零,再动画展开
+    document.querySelectorAll('.bar i').forEach(function (b) {
+      var r = b.getBoundingClientRect();
+      if (r.top > window.innerHeight) {
+        b.style.transition = 'none';
+        b.style.width = '0%';
+        requestAnimationFrame(function () { b.style.transition = ''; });
+      }
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.bar i').forEach(function (b, ix) {
+          setTimeout(function () { b.style.width = (b.dataset.w || 0) + '%'; }, 120 + ix * 110);
+        });
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el, i) {
+      el.style.transitionDelay = ((i % 4) * 70) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    document.querySelectorAll('.bar i').forEach(function (b) { b.style.width = (b.dataset.w || 0) + '%'; });
+  }
+
+  document.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  document.querySelectorAll('.prose pre').forEach(function (pre) {
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = '复制';
+    btn.addEventListener('click', function () {
+      var code = pre.querySelector('code');
+      var text = code ? code.innerText : '';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = '已复制';
+          setTimeout(function () { btn.textContent = '复制'; }, 1400);
+        });
+      }
+    });
+    pre.appendChild(btn);
+  });
+})();
+</script>
+
+
+<script>
+document.querySelectorAll('.copy-install').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var cmd = b.dataset.cmd || '';
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(cmd).then(function () {
+      b.textContent = '已复制';
+      setTimeout(function () { b.textContent = '复制'; }, 1400);
+    });
+  });
+});
+</script>
+
+</body>
+</html>

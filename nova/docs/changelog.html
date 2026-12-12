@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>更新日志 · Nova</title>
+<meta name="description" content="版本发布记录。破坏性变更会单独标注,并给出迁移方式。">
+<meta property="og:title" content="更新日志 · Nova">
+<meta property="og:description" content="版本发布记录。破坏性变更会单独标注,并给出迁移方式。">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%237c6cff'/%3E%3Ctext x='32' y='45' font-size='34' font-weight='700' font-family='sans-serif' fill='%23ffffff' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/topic.css">
+</head>
+<body class="topic">
+<div class="progress" id="progress"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<nav class="top" id="nav">
+  <a class="logo" href="../../nova/index.html">NOVA</a>
+  <div class="nav-links">
+      <a href="../../nova/index.html">概览</a>
+      <a href="../../nova/docs/index.html" class="active">文档</a>
+      <a href="../../nova/blog/index.html">博客</a>
+      <a href="../../nova/cases/index.html">案例</a>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;">
+      <a class="nav-repo" href="https://github.com/ot-z" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="nav-back" href="../../index.html">← 返回主页</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="docs">
+    <aside class="docs-side"><div class="grp"><div class="grp-t">开始</div><a href="index.html">快速开始</a></div><div class="grp"><div class="grp-t">基础</div><a href="tokens.html">设计 Token</a><a href="theme.html">主题定制</a></div><div class="grp"><div class="grp-t">组件</div><a href="button.html">Button 按钮</a><a href="table.html">Table 表格</a></div><div class="grp"><div class="grp-t">资源</div><a href="changelog.html" class="on">更新日志</a></div></aside>
+    <div class="docs-body">
+      <div class="docs-crumb"><a href="../../nova/index.html">Nova</a> / 文档 / 更新日志</div>
+      <div class="prose reveal">
+        <h1>更新日志</h1>
+        <h2>0.8.2</h2>
+<p><em>2025-04-10</em></p>
+<ul><li>修复 <code>Table</code> 在 <code>stickyHeader</code> 开启时横向滚动错位</li><li><code>Button</code> 的 <code>loading</code> 状态不再改变宽度,避免布局跳动</li><li>Token 新增 <code>--nv-color-warning-soft</code>,用于警示类轻背景</li></ul>
+<h2>0.8.0</h2>
+<p><em>2025-03-22</em></p>
+<p><strong>破坏性变更</strong></p>
+<ul><li>移除 <code>Card</code> 的 <code>bordered</code> 属性。边框现在由 <code>--nv-card-border</code> 控制,默认无边框,需要时用线框变体: ``<code>html &lt;div class=&quot;nv-card nv-card--outlined&quot;&gt;…&lt;/div&gt; </code>``</li><li><code>Table</code> 的 <code>onRow</code> 改名为 <code>onRowClick</code>,行为不变</li></ul>
+<p><strong>新增</strong></p>
+<ul><li><code>Table</code> 支持 <code>density=&quot;compact&quot;</code></li><li>新增 <code>--nv-radius-card</code> 变量,默认 16px</li></ul>
+<h2>0.7.4</h2>
+<p><em>2025-02-18</em></p>
+<ul><li>修复暗色模式下 <code>nv-btn--ghost</code> 的焦点环不可见</li><li>骨架屏动画改用 <code>transform</code>,降低低端设备上的 GPU 占用</li><li>文档补齐 12 种常见模式(空态、加载、权限不足等)</li></ul>
+<h2>0.7.0</h2>
+<p><em>2024-12-18</em></p>
+<ul><li>首个稳定版本,28 个组件</li><li>从 46 个组件精简至 28 个,弃用的 18 个在 <a href="../blog/why-28-components.html">这篇博客</a> 里说明了原因</li></ul>
+<h2>版本策略</h2>
+<p>Nova 遵循语义化版本,但对“破坏性变更”的定义比一般库严格:</p>
+<table><thead><tr><th>变更类型</th><th>版本位</th><th>例子</th></tr></thead><tbody><tr><td>新增组件 / 属性</td><td>minor</td><td>新增 <code>density</code></td></tr><tr><td>视觉细节调整</td><td>patch</td><td>调整圆角 1px</td></tr><tr><td>删除属性 / 改结构 / 改默认值</td><td><strong>major</strong></td><td>移除 <code>bordered</code></td></tr></tbody></table>
+<p>改默认值算破坏性变更,因为用户的界面会无声地变样。</p>
+      </div>
+      <div class="docs-pager"><a href="table.html"><div class="dir">← 上一页</div><div class="ttl">Table 表格</div></a><span></span></div>
+    </div>
+  </div>
+</div>
+
+<footer class="bottom">
+  <div class="footer-inner">
+    <span>© 2026 Nova</span>
+    <span><a href="../../index.html" style="color:var(--muted)">个人主页</a> · 由 Markdown 构建</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
+    var pb = document.getElementById('progress');
+    if (pb) {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    // 进度条:HTML 里已有最终宽度,进入视口前先归零,再动画展开
+    document.querySelectorAll('.bar i').forEach(function (b) {
+      var r = b.getBoundingClientRect();
+      if (r.top > window.innerHeight) {
+        b.style.transition = 'none';
+        b.style.width = '0%';
+        requestAnimationFrame(function () { b.style.transition = ''; });
+      }
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.bar i').forEach(function (b, ix) {
+          setTimeout(function () { b.style.width = (b.dataset.w || 0) + '%'; }, 120 + ix * 110);
+        });
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el, i) {
+      el.style.transitionDelay = ((i % 4) * 70) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    document.querySelectorAll('.bar i').forEach(function (b) { b.style.width = (b.dataset.w || 0) + '%'; });
+  }
+
+  document.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  document.querySelectorAll('.prose pre').forEach(function (pre) {
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = '复制';
+    btn.addEventListener('click', function () {
+      var code = pre.querySelector('code');
+      var text = code ? code.innerText : '';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = '已复制';
+          setTimeout(function () { btn.textContent = '复制'; }, 1400);
+        });
+      }
+    });
+    pre.appendChild(btn);
+  });
+})();
+</script>
+
+
+<script>
+document.querySelectorAll('.copy-install').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var cmd = b.dataset.cmd || '';
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(cmd).then(function () {
+      b.textContent = '已复制';
+      setTimeout(function () { b.textContent = '复制'; }, 1400);
+    });
+  });
+});
+</script>
+
+</body>
+</html>

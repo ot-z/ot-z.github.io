@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>主题定制 · Nova</title>
+<meta name="description" content="通过覆盖语义层变量做品牌换肤、暗色模式和密度切换,不用改任何组件代码。">
+<meta property="og:title" content="主题定制 · Nova">
+<meta property="og:description" content="通过覆盖语义层变量做品牌换肤、暗色模式和密度切换,不用改任何组件代码。">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%237c6cff'/%3E%3Ctext x='32' y='45' font-size='34' font-weight='700' font-family='sans-serif' fill='%23ffffff' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/topic.css">
+</head>
+<body class="topic">
+<div class="progress" id="progress"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<nav class="top" id="nav">
+  <a class="logo" href="../../nova/index.html">NOVA</a>
+  <div class="nav-links">
+      <a href="../../nova/index.html">概览</a>
+      <a href="../../nova/docs/index.html" class="active">文档</a>
+      <a href="../../nova/blog/index.html">博客</a>
+      <a href="../../nova/cases/index.html">案例</a>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;">
+      <a class="nav-repo" href="https://github.com/ot-z" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="nav-back" href="../../index.html">← 返回主页</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="docs">
+    <aside class="docs-side"><div class="grp"><div class="grp-t">开始</div><a href="index.html">快速开始</a></div><div class="grp"><div class="grp-t">基础</div><a href="tokens.html">设计 Token</a><a href="theme.html" class="on">主题定制</a></div><div class="grp"><div class="grp-t">组件</div><a href="button.html">Button 按钮</a><a href="table.html">Table 表格</a></div><div class="grp"><div class="grp-t">资源</div><a href="changelog.html">更新日志</a></div></aside>
+    <div class="docs-body">
+      <div class="docs-crumb"><a href="../../nova/index.html">Nova</a> / 文档 / 主题定制</div>
+      <div class="prose reveal">
+        <h1>主题定制</h1>
+        <h2>只覆盖语义层</h2>
+<p>换主题的唯一入口是覆盖<strong>语义层</strong>变量。不要去改原始层,也不要改组件层。</p>
+<pre><code class="language-css">/* 品牌主色换成蓝色 */
+:root {
+  --nv-color-accent: #1f6feb;
+  --nv-color-accent-hover: #1a5fd0;
+}
+
+/* 圆角改成更硬朗 */
+:root {
+  --nv-radius-card: 8px;
+  --nv-radius-full: 6px;
+}</code></pre>
+<h2>暗色模式</h2>
+<p>Nova 默认是暗色。切亮色只需要一个 <code>[data-theme]</code> 覆盖块:</p>
+<pre><code class="language-css">[data-theme=&quot;light&quot;] {
+  --nv-color-surface: #ffffff;
+  --nv-color-surface-raised: #f6f7f9;
+  --nv-color-text: #101018;
+  --nv-color-text-muted: #5a6072;
+  --nv-color-border: rgba(0, 0, 0, .08);
+}</code></pre>
+<pre><code class="language-html">&lt;html data-theme=&quot;light&quot;&gt;</code></pre>
+<p>切换脚本读一次系统偏好,之后用 localStorage 记住用户选择:</p>
+<pre><code class="language-js">const saved = localStorage.getItem(&#x27;nova-theme&#x27;);
+const prefersLight = matchMedia(&#x27;(prefers-color-scheme: light)&#x27;).matches;
+document.documentElement.dataset.theme = saved || (prefersLight ? &#x27;light&#x27; : &#x27;dark&#x27;);</code></pre>
+<h2>密度</h2>
+<p>后台类产品经常需要“紧凑模式”。Nova 用一组倍率变量实现,而不是给每个组件加 <code>size</code>:</p>
+<pre><code class="language-css">[data-density=&quot;compact&quot;] {
+  --nv-scale-space: .75;
+  --nv-font-size-base: 13px;
+  --nv-control-height: 28px;
+}</code></pre>
+<h2>和 Figma 同步</h2>
+<p><code>tokens.json</code> 是唯一数据源,两边都读它:</p>
+<pre><code class="language-bash">npx @nova/tokens build     # 生成 CSS 变量
+npx @nova/tokens figma     # 推送到 Figma Variables</code></pre>
+<p>改完 Token 记得跑一次,否则设计稿和代码会悄悄跑偏 —— 这是设计系统最常见的腐化方式。</p>
+      </div>
+      <div class="docs-pager"><a href="tokens.html"><div class="dir">← 上一页</div><div class="ttl">设计 Token</div></a><a class="next" href="button.html"><div class="dir">下一页 →</div><div class="ttl">Button 按钮</div></a></div>
+    </div>
+  </div>
+</div>
+
+<footer class="bottom">
+  <div class="footer-inner">
+    <span>© 2026 Nova</span>
+    <span><a href="../../index.html" style="color:var(--muted)">个人主页</a> · 由 Markdown 构建</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
+    var pb = document.getElementById('progress');
+    if (pb) {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    // 进度条:HTML 里已有最终宽度,进入视口前先归零,再动画展开
+    document.querySelectorAll('.bar i').forEach(function (b) {
+      var r = b.getBoundingClientRect();
+      if (r.top > window.innerHeight) {
+        b.style.transition = 'none';
+        b.style.width = '0%';
+        requestAnimationFrame(function () { b.style.transition = ''; });
+      }
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.bar i').forEach(function (b, ix) {
+          setTimeout(function () { b.style.width = (b.dataset.w || 0) + '%'; }, 120 + ix * 110);
+        });
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el, i) {
+      el.style.transitionDelay = ((i % 4) * 70) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    document.querySelectorAll('.bar i').forEach(function (b) { b.style.width = (b.dataset.w || 0) + '%'; });
+  }
+
+  document.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  document.querySelectorAll('.prose pre').forEach(function (pre) {
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = '复制';
+    btn.addEventListener('click', function () {
+      var code = pre.querySelector('code');
+      var text = code ? code.innerText : '';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = '已复制';
+          setTimeout(function () { btn.textContent = '复制'; }, 1400);
+        });
+      }
+    });
+    pre.appendChild(btn);
+  });
+})();
+</script>
+
+
+<script>
+document.querySelectorAll('.copy-install').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var cmd = b.dataset.cmd || '';
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(cmd).then(function () {
+      b.textContent = '已复制';
+      setTimeout(function () { b.textContent = '复制'; }, 1400);
+    });
+  });
+});
+</script>
+
+</body>
+</html>

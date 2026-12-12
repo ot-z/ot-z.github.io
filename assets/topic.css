@@ -1,0 +1,174 @@
+/* =========================================================
+   Topic site (Nova) — built on top of style.css
+   Loaded AFTER style.css, so these rules win.
+   ========================================================= */
+
+body.topic{
+  --accent:#37e0c8;
+  --accent-2:#7c6cff;
+  --topic-glow:rgba(55,224,200,.16);
+}
+
+/* 专题站导航:复用 nav.top,补一个“返回主页”的弱化入口 */
+.nav-back{
+  font-size:.8rem;color:var(--dim);border:1px solid var(--line);
+  padding:6px 14px;border-radius:999px;transition:all .25s;white-space:nowrap;
+}
+.nav-back:hover{color:var(--text);border-color:var(--line-strong);}
+.nav-repo{
+  font-size:.8rem;font-weight:600;color:var(--accent);
+  border:1px solid rgba(55,224,200,.35);background:rgba(55,224,200,.08);
+  padding:6px 14px;border-radius:999px;transition:all .25s;white-space:nowrap;
+}
+.nav-repo:hover{background:rgba(55,224,200,.16);transform:translateY(-1px);}
+
+/* 专题站主色变青,主按钮改用偏深的渐变保证白字可读 */
+body.topic .btn-primary{
+  background:linear-gradient(100deg,#0f9e8b,#6d5af0);
+  color:#fff;
+  box-shadow:0 10px 30px -12px rgba(55,224,200,.6);
+}
+body.topic .btn-primary:hover{
+  box-shadow:0 18px 40px -14px rgba(55,224,200,.8);
+}
+
+/* ---------- hero ---------- */
+.t-hero{padding:150px 0 64px;text-align:center;position:relative;}
+.t-hero .badge{margin:0 auto 26px;}
+.t-hero h1{
+  font-size:clamp(2.5rem,6vw,4rem);line-height:1.1;letter-spacing:-.04em;font-weight:800;
+  margin-bottom:20px;
+}
+.t-hero .tagline{
+  font-size:clamp(1rem,2vw,1.2rem);color:var(--muted);max-width:620px;margin:0 auto 14px;
+}
+.t-hero .desc{color:var(--dim);font-size:.92rem;max-width:560px;margin:0 auto;}
+.t-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px;}
+
+/* 安装命令 */
+.t-install{
+  display:inline-flex;align-items:center;gap:14px;margin-top:30px;
+  padding:13px 18px 13px 20px;border-radius:12px;
+  border:1px solid var(--line);background:#0f0f18;
+  font-family:var(--mono);font-size:.88rem;
+  transition:border-color .25s;
+}
+.t-install:hover{border-color:rgba(55,224,200,.4);}
+.t-install .p{color:var(--accent);}
+.t-install .cmd{color:#e6e8ef;}
+.t-install button{
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.04em;cursor:pointer;
+  border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);
+  padding:4px 10px;border-radius:7px;transition:all .2s;
+}
+.t-install button:hover{color:#fff;border-color:var(--line-strong);}
+
+/* ---------- 数据条 ---------- */
+.t-stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px;background:var(--line);border:1px solid var(--line);
+  border-radius:18px;overflow:hidden;margin:72px auto 0;max-width:900px;
+}
+.t-stats div{background:#0b0b12;padding:24px 18px;text-align:center;}
+.t-stats .num{
+  display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(100deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.t-stats .lab{display:block;font-size:.76rem;color:var(--dim);margin-top:6px;}
+
+/* ---------- 特性网格 ---------- */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;}
+.feat{background:#0b0b12;padding:28px 26px;transition:background .3s;}
+.feat:hover{background:rgba(55,224,200,.04);}
+.feat .idx{font-family:var(--mono);font-size:.72rem;color:var(--accent);letter-spacing:.14em;}
+.feat h3{font-size:1.02rem;font-weight:700;margin:12px 0 8px;}
+.feat p{color:var(--muted);font-size:.88rem;line-height:1.72;}
+
+/* ---------- 案例卡 ---------- */
+.case-card .client{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);}
+.case-card h3{font-size:1.05rem;font-weight:700;margin:8px 0 8px;}
+.case-card .metric{
+  font-family:var(--mono);font-size:.8rem;color:var(--accent);
+  margin-bottom:12px;display:block;
+}
+.case-card p{color:var(--muted);font-size:.88rem;}
+
+/* ---------- 文档布局 ---------- */
+.docs{display:grid;grid-template-columns:236px minmax(0,1fr);gap:56px;padding:110px 0 90px;}
+.docs-side{position:sticky;top:92px;align-self:start;font-size:.88rem;}
+.docs-side .grp{margin-bottom:26px;}
+.docs-side .grp-t{
+  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--dim);margin-bottom:10px;padding-left:10px;font-weight:700;
+}
+.docs-side a{
+  display:block;padding:6px 10px;border-radius:8px;color:var(--muted);
+  border-left:2px solid transparent;transition:all .2s;line-height:1.5;
+}
+.docs-side a:hover{color:var(--text);background:rgba(255,255,255,.04);}
+.docs-side a.on{
+  color:var(--accent);background:rgba(55,224,200,.08);border-left-color:var(--accent);
+}
+.docs-body{min-width:0;}
+.docs-body .prose{max-width:720px;}
+.docs-body .prose h1{
+  font-size:clamp(1.7rem,3.4vw,2.2rem);font-weight:800;letter-spacing:-.03em;
+  line-height:1.25;margin-bottom:18px;
+}
+.docs-crumb{font-size:.76rem;color:var(--dim);margin-bottom:18px;}
+.docs-crumb a{color:var(--muted);}
+.docs-crumb a:hover{color:var(--accent);}
+.docs-pager{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  margin-top:56px;padding-top:28px;border-top:1px solid var(--line);max-width:720px;
+}
+.docs-pager a{
+  border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--card);
+  transition:border-color .3s,transform .3s;
+}
+.docs-pager a:hover{border-color:rgba(55,224,200,.45);transform:translateY(-3px);}
+.docs-pager .dir{font-size:.7rem;letter-spacing:.12em;color:var(--dim);margin-bottom:5px;}
+.docs-pager .ttl{font-size:.88rem;font-weight:600;}
+.docs-pager .next{text-align:right;}
+
+/* 文档内的提示块 */
+.docs-body .prose blockquote{
+  border-left-color:var(--accent);
+  background:linear-gradient(90deg,rgba(55,224,200,.09),transparent 70%);
+}
+
+/* ---------- 组件 API 表 ---------- */
+.docs-body .prose table{font-size:.85rem;}
+.docs-body .prose td code,
+.docs-body .prose th code{white-space:nowrap;}
+
+/* ---------- 版本标签 ---------- */
+.ver-chip{
+  display:inline-block;font-family:var(--mono);font-size:.72rem;
+  color:var(--accent);border:1px solid rgba(55,224,200,.3);
+  background:rgba(55,224,200,.07);padding:2px 9px;border-radius:999px;
+  vertical-align:middle;margin-left:10px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:900px){
+  .t-hero{padding:120px 0 44px;}
+  .docs{grid-template-columns:minmax(0,1fr);gap:24px;padding:100px 0 70px;}
+  .docs-side{
+    position:static;display:flex;gap:18px;overflow-x:auto;
+    padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:8px;
+  }
+  .docs-side .grp{margin:0;flex:0 0 auto;}
+  .docs-side .grp-t{margin-bottom:6px;padding-left:0;font-size:.64rem;}
+  .docs-side a{white-space:nowrap;padding:5px 9px;border-left:0;border-bottom:2px solid transparent;}
+  .docs-side a.on{border-left:0;border-bottom-color:var(--accent);}
+  .docs-pager{grid-template-columns:1fr;}
+  .docs-pager .next{text-align:left;}
+  .t-stats{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:620px){
+  .t-install{font-size:.78rem;padding:11px 14px;gap:10px;flex-wrap:wrap;justify-content:center;}
+  .nav-repo{display:none;}
+}

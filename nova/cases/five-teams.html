@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五条产品线共用一个版本号 · Nova</title>
+<meta name="description" content="五个团队、五条产品线接入同一套设计系统后,如何用机制避免它慢慢腐化。">
+<meta property="og:title" content="五条产品线共用一个版本号 · Nova">
+<meta property="og:description" content="五个团队、五条产品线接入同一套设计系统后,如何用机制避免它慢慢腐化。">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%237c6cff'/%3E%3Ctext x='32' y='45' font-size='34' font-weight='700' font-family='sans-serif' fill='%23ffffff' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/topic.css">
+</head>
+<body class="topic">
+<div class="progress" id="progress"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<nav class="top" id="nav">
+  <a class="logo" href="../../nova/index.html">NOVA</a>
+  <div class="nav-links">
+      <a href="../../nova/index.html">概览</a>
+      <a href="../../nova/docs/index.html">文档</a>
+      <a href="../../nova/blog/index.html">博客</a>
+      <a href="../../nova/cases/index.html" class="active">案例</a>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;">
+      <a class="nav-repo" href="https://github.com/ot-z" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="nav-back" href="../../index.html">← 返回主页</a>
+  </div>
+</nav>
+
+<div class="page-head narrow">
+  <div class="wrap">
+    <div class="crumb"><a href="../../nova/index.html">Nova</a> / <a href="index.html">案例</a></div>
+  </div>
+</div>
+<article class="article">
+  <div class="article-head">
+    <h1>五条产品线共用一个版本号</h1>
+    <div class="article-meta"><span>内部平台组</span><span class="sep">·</span><span>2025 年 3 月 5 日</span><span class="sep">·</span><span class="metric" style="color:var(--accent);font-family:var(--mono);font-size:.8rem;">组件复用率 78%</span><div class="tags"><span class="chip">多产品线</span><span class="chip">治理</span><span class="chip">工程化</span></div></div>
+  </div>
+  <div class="prose reveal"><h2>问题不在技术,在治理</h2>
+<p>五条产品线接入 Nova 之后,技术问题很快解决了,真正的麻烦从第三个团队开始:</p>
+<ul><li>有人直接改组件源码,只为让自己的页面好看一点</li><li>有人复制一份组件到自己仓库,改完就再也没同步回来</li><li>有人提了新需求,但没人拍板是“用现有规则”还是“改规则”</li></ul>
+<p>半年内,如果不管,设计系统会变成“曾经统一过”的东西。</p>
+<h2>三个机制</h2>
+<h3>每周 30 分钟评审</h3>
+<p>固定时间,固定议程,只回答一个问题:<strong>这个需求是复用现有规则,还是修改规则?</strong></p>
+<p>不改代码,不做设计,当场拍板。到会的是每条产品线的一个代表,缺席视为同意。</p>
+<p>这个会议听起来很轻,但它把“设计系统该不该变”从一个技术讨论变成了一个例行决策。没有它,所有变更都会在 PR 评论里拉锯三天。</p>
+<h3>组件生命周期</h3>
+<p>每个组件必须有状态标记:</p>
+<table><thead><tr><th>状态</th><th>含义</th><th>使用限制</th></tr></thead><tbody><tr><td>试验</td><td>不足 3 个场景验证</td><td>允许,但需登记</td></tr><tr><td>稳定</td><td>已在 2 条以上产品线使用</td><td>无</td></tr><tr><td>弃用</td><td>有更好的替代</td><td>不允许新代码使用</td></tr></tbody></table>
+<p>半年无人使用的组件自动进入弃用名单,并在下个 major 版本删除。</p>
+<h3>文档跟代码同仓</h3>
+<p>改组件不改文档,CI 失败。</p>
+<p>这条规则的副作用是:很多“顺便改一下”的改动被挡住了。这是好事 —— 如果一处改动连文档都懒得写,它大概也不值得改。</p>
+<h2>结果</h2>
+<table><thead><tr><th>指标</th><th>第一年</th><th>第二年</th></tr></thead><tbody><tr><td>组件复用率</td><td>54%</td><td>78%</td></tr><tr><td>各产品线视觉偏差</td><td>严重</td><td>轻微</td></tr><tr><td>设计系统变更周期</td><td>平均 5 天</td><td>平均 1 天</td></tr><tr><td>组件数量</td><td>46</td><td>28</td></tr></tbody></table>
+<p>复用率的分母是“界面元素总数”,78% 意味着还有 22% 是产品特有的。这部分不该被统一 —— 产品之间的差异,恰恰是产品存在的理由。</p>
+<h2>一点体会</h2>
+<p>设计系统最脆弱的时刻不是发布那天,而是<strong>第二个团队接入的时候</strong>。</p>
+<p>第一个团队会容忍一切,因为他们参与了建设。第二个团队是纯粹的消费者,他们只关心“这东西能不能解决我的问题”,任何不合理都会被放大。</p>
+<p>所以如果你要做设计系统,别急着推广到五个团队。先把两个团队服务好,把机制跑顺,再谈规模化。</p></div>
+  <div class="pager" style="grid-template-columns:1fr;">
+    <a href="index.html"><div class="dir">← 返回案例列表</div>
+    <div class="ttl">Nova · 案例</div></a>
+  </div>
+</article>
+<div style="height:60px"></div>
+
+<footer class="bottom">
+  <div class="footer-inner">
+    <span>© 2026 Nova</span>
+    <span><a href="../../index.html" style="color:var(--muted)">个人主页</a> · 由 Markdown 构建</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
+    var pb = document.getElementById('progress');
+    if (pb) {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    // 进度条:HTML 里已有最终宽度,进入视口前先归零,再动画展开
+    document.querySelectorAll('.bar i').forEach(function (b) {
+      var r = b.getBoundingClientRect();
+      if (r.top > window.innerHeight) {
+        b.style.transition = 'none';
+        b.style.width = '0%';
+        requestAnimationFrame(function () { b.style.transition = ''; });
+      }
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.bar i').forEach(function (b, ix) {
+          setTimeout(function () { b.style.width = (b.dataset.w || 0) + '%'; }, 120 + ix * 110);
+        });
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el, i) {
+      el.style.transitionDelay = ((i % 4) * 70) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    document.querySelectorAll('.bar i').forEach(function (b) { b.style.width = (b.dataset.w || 0) + '%'; });
+  }
+
+  document.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  document.querySelectorAll('.prose pre').forEach(function (pre) {
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = '复制';
+    btn.addEventListener('click', function () {
+      var code = pre.querySelector('code');
+      var text = code ? code.innerText : '';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = '已复制';
+          setTimeout(function () { btn.textContent = '复制'; }, 1400);
+        });
+      }
+    });
+    pre.appendChild(btn);
+  });
+})();
+</script>
+
+
+<script>
+document.querySelectorAll('.copy-install').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var cmd = b.dataset.cmd || '';
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(cmd).then(function () {
+      b.textContent = '已复制';
+      setTimeout(function () { b.textContent = '复制'; }, 1400);
+    });
+  });
+});
+</script>
+
+</body>
+</html>

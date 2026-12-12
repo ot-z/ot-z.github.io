@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快速开始 · Nova</title>
+<meta name="description" content="三分钟接入 Nova,以及这个设计系统的三条设计原则。">
+<meta property="og:title" content="快速开始 · Nova">
+<meta property="og:description" content="三分钟接入 Nova,以及这个设计系统的三条设计原则。">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%237c6cff'/%3E%3Ctext x='32' y='45' font-size='34' font-weight='700' font-family='sans-serif' fill='%23ffffff' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/topic.css">
+</head>
+<body class="topic">
+<div class="progress" id="progress"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<nav class="top" id="nav">
+  <a class="logo" href="../../nova/index.html">NOVA</a>
+  <div class="nav-links">
+      <a href="../../nova/index.html">概览</a>
+      <a href="../../nova/docs/index.html" class="active">文档</a>
+      <a href="../../nova/blog/index.html">博客</a>
+      <a href="../../nova/cases/index.html">案例</a>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;">
+      <a class="nav-repo" href="https://github.com/ot-z" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="nav-back" href="../../index.html">← 返回主页</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="docs">
+    <aside class="docs-side"><div class="grp"><div class="grp-t">开始</div><a href="index.html" class="on">快速开始</a></div><div class="grp"><div class="grp-t">基础</div><a href="tokens.html">设计 Token</a><a href="theme.html">主题定制</a></div><div class="grp"><div class="grp-t">组件</div><a href="button.html">Button 按钮</a><a href="table.html">Table 表格</a></div><div class="grp"><div class="grp-t">资源</div><a href="changelog.html">更新日志</a></div></aside>
+    <div class="docs-body">
+      <div class="docs-crumb"><a href="../../nova/index.html">Nova</a> / 文档 / 快速开始</div>
+      <div class="prose reveal">
+        <h1>快速开始</h1>
+        <h2>三分钟跑起来</h2>
+<p>Nova 不绑定任何框架。下面是最小可用示例,不依赖构建工具。</p>
+<pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;https://unpkg.com/@nova/ui/dist/nova.css&quot; /&gt;
+
+&lt;button class=&quot;nv-btn nv-btn--primary&quot;&gt;保存并发布&lt;/button&gt;</code></pre>
+<p>如果你用 React:</p>
+<pre><code class="language-jsx">import { Button, Card } from &#x27;@nova/ui/react&#x27;;
+
+export default function Panel() {
+  return (
+    &lt;Card title=&quot;本周营收&quot;&gt;
+      &lt;p&gt;¥ 128,400&lt;/p&gt;
+      &lt;Button variant=&quot;primary&quot;&gt;查看明细&lt;/Button&gt;
+    &lt;/Card&gt;
+  );
+}</code></pre>
+<h2>设计原则</h2>
+<p>Nova 只有三条原则,所有组件的取舍都回到这三条。</p>
+<ol><li><strong>默认就是对的</strong>。不改任何 prop 也应该好看、可用。</li><li><strong>只做一件事</strong>。Button 不会内置 loading + 折叠 + 下拉,那是另一个组件。</li><li><strong>可以关掉</strong>。所有动效遵循 <code>prefers-reduced-motion</code>,所有颜色走 Token。</li></ol>
+<blockquote><p>如果你的需求需要给组件加第四个 <code>variant</code>,先问一句:是不是该拆成两个组件?</p></blockquote>
+<h2>目录结构</h2>
+<pre><code class="language-bash">@nova/ui
+├─ dist/nova.css        # 全量样式,约 24KB
+├─ dist/nova.js         # 交互(可选),约 8KB
+├─ react/               # React 封装
+└─ tokens.json          # Token 源文件,Figma 同步用</code></pre>
+<h2>下一步</h2>
+<ul><li>想改配色 → <a href="theme.html">主题定制</a></li><li>想看变量定义 → <a href="tokens.html">设计 Token</a></li><li>想看组件 API → <a href="button.html">Button 按钮</a></li></ul>
+      </div>
+      <div class="docs-pager"><span></span><a class="next" href="tokens.html"><div class="dir">下一页 →</div><div class="ttl">设计 Token</div></a></div>
+    </div>
+  </div>
+</div>
+
+<footer class="bottom">
+  <div class="footer-inner">
+    <span>© 2026 Nova</span>
+    <span><a href="../../index.html" style="color:var(--muted)">个人主页</a> · 由 Markdown 构建</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
+    var pb = document.getElementById('progress');
+    if (pb) {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    // 进度条:HTML 里已有最终宽度,进入视口前先归零,再动画展开
+    document.querySelectorAll('.bar i').forEach(function (b) {
+      var r = b.getBoundingClientRect();
+      if (r.top > window.innerHeight) {
+        b.style.transition = 'none';
+        b.style.width = '0%';
+        requestAnimationFrame(function () { b.style.transition = ''; });
+      }
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.bar i').forEach(function (b, ix) {
+          setTimeout(function () { b.style.width = (b.dataset.w || 0) + '%'; }, 120 + ix * 110);
+        });
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el, i) {
+      el.style.transitionDelay = ((i % 4) * 70) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    document.querySelectorAll('.bar i').forEach(function (b) { b.style.width = (b.dataset.w || 0) + '%'; });
+  }
+
+  document.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  document.querySelectorAll('.prose pre').forEach(function (pre) {
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = '复制';
+    btn.addEventListener('click', function () {
+      var code = pre.querySelector('code');
+      var text = code ? code.innerText : '';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = '已复制';
+          setTimeout(function () { btn.textContent = '复制'; }, 1400);
+        });
+      }
+    });
+    pre.appendChild(btn);
+  });
+})();
+</script>
+
+
+<script>
+document.querySelectorAll('.copy-install').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var cmd = b.dataset.cmd || '';
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(cmd).then(function () {
+      b.textContent = '已复制';
+      setTimeout(function () { b.textContent = '复制'; }, 1400);
+    });
+  });
+});
+</script>
+
+</body>
+</html>

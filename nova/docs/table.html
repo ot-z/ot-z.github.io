@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table 表格 · Nova</title>
+<meta name="description" content="数据表格。列配置化、内置空态与加载骨架,不内置分页和筛选 —— 那是业务层的事。">
+<meta property="og:title" content="Table 表格 · Nova">
+<meta property="og:description" content="数据表格。列配置化、内置空态与加载骨架,不内置分页和筛选 —— 那是业务层的事。">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%237c6cff'/%3E%3Ctext x='32' y='45' font-size='34' font-weight='700' font-family='sans-serif' fill='%23ffffff' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/topic.css">
+</head>
+<body class="topic">
+<div class="progress" id="progress"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<nav class="top" id="nav">
+  <a class="logo" href="../../nova/index.html">NOVA</a>
+  <div class="nav-links">
+      <a href="../../nova/index.html">概览</a>
+      <a href="../../nova/docs/index.html" class="active">文档</a>
+      <a href="../../nova/blog/index.html">博客</a>
+      <a href="../../nova/cases/index.html">案例</a>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;">
+      <a class="nav-repo" href="https://github.com/ot-z" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="nav-back" href="../../index.html">← 返回主页</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="docs">
+    <aside class="docs-side"><div class="grp"><div class="grp-t">开始</div><a href="index.html">快速开始</a></div><div class="grp"><div class="grp-t">基础</div><a href="tokens.html">设计 Token</a><a href="theme.html">主题定制</a></div><div class="grp"><div class="grp-t">组件</div><a href="button.html">Button 按钮</a><a href="table.html" class="on">Table 表格</a></div><div class="grp"><div class="grp-t">资源</div><a href="changelog.html">更新日志</a></div></aside>
+    <div class="docs-body">
+      <div class="docs-crumb"><a href="../../nova/index.html">Nova</a> / 文档 / Table 表格</div>
+      <div class="prose reveal">
+        <h1>Table 表格</h1>
+        <h2>基础用法</h2>
+<pre><code class="language-jsx">import { Table } from &#x27;@nova/ui/react&#x27;;
+
+const columns = [
+  { key: &#x27;name&#x27;, title: &#x27;名称&#x27;, width: 220 },
+  { key: &#x27;owner&#x27;, title: &#x27;负责人&#x27; },
+  { key: &#x27;amount&#x27;, title: &#x27;金额&#x27;, align: &#x27;right&#x27;, render: (v) =&gt; `¥ ${v.toLocaleString()}` },
+  { key: &#x27;updated&#x27;, title: &#x27;更新时间&#x27;, width: 160 },
+];
+
+&lt;Table columns={columns} data={rows} rowKey=&quot;id&quot; /&gt;</code></pre>
+<h2>API</h2>
+<table><thead><tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead><tbody><tr><td><code>columns</code></td><td><code>Column[]</code></td><td>必填</td><td>列定义,见下表</td></tr><tr><td><code>data</code></td><td><code>T[]</code></td><td><code>[]</code></td><td>数据源</td></tr><tr><td><code>rowKey</code></td><td>`string \</td><td>(row) => string`</td><td><code>&quot;id&quot;</code></td><td>行唯一标识</td></tr><tr><td><code>loading</code></td><td><code>boolean</code></td><td><code>false</code></td><td>显示 5 行骨架屏,保持表格高度</td></tr><tr><td><code>empty</code></td><td><code>ReactNode</code></td><td>默认文案</td><td>自定义空态</td></tr><tr><td><code>stickyHeader</code></td><td><code>boolean</code></td><td><code>false</code></td><td>表头吸顶</td></tr><tr><td><code>onRowClick</code></td><td><code>(row) =&gt; void</code></td><td>—</td><td>行点击,自动加 <code>cursor: pointer</code></td></tr><tr><td><code>density</code></td><td>`"normal" \</td><td>"compact"`</td><td><code>&quot;normal&quot;</code></td><td>行高 52 / 40px</td></tr></tbody></table>
+<h3>Column</h3>
+<table><thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>string</code></td><td>取值字段</td></tr><tr><td><code>title</code></td><td><code>string</code></td><td>表头</td></tr><tr><td><code>width</code></td><td><code>number</code></td><td>固定列宽(px),不填则自适应</td></tr><tr><td><code>align</code></td><td>`"left" \</td><td>"center" \</td><td>"right"`</td><td>对齐,数字列建议 right</td></tr><tr><td><code>render</code></td><td><code>(value, row, index) =&gt; ReactNode</code></td><td>自定义渲染</td></tr><tr><td><code>ellipsis</code></td><td><code>boolean</code></td><td>超出省略并加 title 提示</td></tr></tbody></table>
+<h2>空态与加载</h2>
+<p>空态不是“没有数据”,而是“接下来该做什么”。默认空态会引导用户创建第一条:</p>
+<pre><code class="language-jsx">&lt;Table
+  columns={columns}
+  data={[]}
+  empty={
+    &lt;div className=&quot;nv-empty&quot;&gt;
+      &lt;p&gt;还没有项目&lt;/p&gt;
+      &lt;Button variant=&quot;primary&quot;&gt;创建第一个项目&lt;/Button&gt;
+    &lt;/div&gt;
+  }
+/&gt;</code></pre>
+<p><code>loading</code> 用骨架屏而不是整块遮罩,原因是遮罩会让用户失去“还剩多少”的感知,而骨架屏保留了结构。</p>
+<h2>注意事项</h2>
+<ul><li><strong>数字右对齐,并统一小数位</strong>。左对齐的金额列表读起来很累。</li><li><strong>不要用斑马纹</strong>。Nova 用行分隔线,斑马纹在暗色下会显得脏。</li><li>列宽超过 8 列时,请固定前两列,否则横向滚动会丢失上下文。</li><li>分页、排序、筛选都不在组件内 —— 它们是业务逻辑,应由业务层组合。</li></ul>
+      </div>
+      <div class="docs-pager"><a href="button.html"><div class="dir">← 上一页</div><div class="ttl">Button 按钮</div></a><a class="next" href="changelog.html"><div class="dir">下一页 →</div><div class="ttl">更新日志</div></a></div>
+    </div>
+  </div>
+</div>
+
+<footer class="bottom">
+  <div class="footer-inner">
+    <span>© 2026 Nova</span>
+    <span><a href="../../index.html" style="color:var(--muted)">个人主页</a> · 由 Markdown 构建</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
+    var pb = document.getElementById('progress');
+    if (pb) {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    // 进度条:HTML 里已有最终宽度,进入视口前先归零,再动画展开
+    document.querySelectorAll('.bar i').forEach(function (b) {
+      var r = b.getBoundingClientRect();
+      if (r.top > window.innerHeight) {
+        b.style.transition = 'none';
+        b.style.width = '0%';
+        requestAnimationFrame(function () { b.style.transition = ''; });
+      }
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.bar i').forEach(function (b, ix) {
+          setTimeout(function () { b.style.width = (b.dataset.w || 0) + '%'; }, 120 + ix * 110);
+        });
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el, i) {
+      el.style.transitionDelay = ((i % 4) * 70) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    document.querySelectorAll('.bar i').forEach(function (b) { b.style.width = (b.dataset.w || 0) + '%'; });
+  }
+
+  document.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  document.querySelectorAll('.prose pre').forEach(function (pre) {
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = '复制';
+    btn.addEventListener('click', function () {
+      var code = pre.querySelector('code');
+      var text = code ? code.innerText : '';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = '已复制';
+          setTimeout(function () { btn.textContent = '复制'; }, 1400);
+        });
+      }
+    });
+    pre.appendChild(btn);
+  });
+})();
+</script>
+
+
+<script>
+document.querySelectorAll('.copy-install').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var cmd = b.dataset.cmd || '';
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(cmd).then(function () {
+      b.textContent = '已复制';
+      setTimeout(function () { b.textContent = '复制'; }, 1400);
+    });
+  });
+});
+</script>
+
+</body>
+</html>
