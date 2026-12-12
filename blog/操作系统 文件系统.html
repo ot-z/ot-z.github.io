@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>操作系统之文件系统 · 林舟</title>
+<meta name="description" content="列表页显示的摘要，不写会自动截取正文">
+<meta property="og:title" content="操作系统之文件系统 · 林舟">
+<meta property="og:description" content="列表页显示的摘要，不写会自动截取正文">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%237c6cff'/%3E%3Ctext x='32' y='45' font-size='34' font-weight='700' font-family='sans-serif' fill='%23ffffff' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<nav class="top" id="nav">
+  <a class="logo" href="../index.html">LIN ZHOU</a>
+  <div class="nav-links">
+      <a href="../index.html#about">关于</a>
+      <a href="../blog/index.html" class="active">博客</a>
+      <a href="../projects/index.html">项目</a>
+      <a href="../resume.html">简历</a>
+      <a href="../skills.html">技能</a>
+  </div>
+</nav>
+
+<div class="page-head narrow">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">首页</a> / <a href="index.html">博客</a></div>
+  </div>
+</div>
+<article class="article">
+  <div class="article-head">
+    <h1>操作系统之文件系统</h1>
+    <div class="article-meta"><span>2026 年 12 月 12 日</span><span class="sep">·</span><div class="tags"><span class="chip">计算机原理</span><span class="chip">计算机网络</span></div></div>
+  </div>
+  <div class="prose reveal"><h2>文件系统的类型</h2>
+<p>hello test</p>
+<p>hello test</p>
+<p>hello test</p>
+<p>hello test</p></div>
+  <div class="pager"><span></span><a class="next" href="计网详解 网络层协议.html"><div class="dir">上一篇(更早) →</div><div class="ttl">计网详解网络层协议</div></a></div>
+</article>
+<div style="height:60px"></div>
+
+<footer class="bottom">
+  <div class="footer-inner">
+    <span>© 2026 林舟</span>
+    <span>Built from Markdown</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
+    var pb = document.getElementById('progress');
+    if (pb) {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    // 进度条:HTML 里已有最终宽度,进入视口前先归零,再动画展开
+    document.querySelectorAll('.bar i').forEach(function (b) {
+      var r = b.getBoundingClientRect();
+      if (r.top > window.innerHeight) {
+        b.style.transition = 'none';
+        b.style.width = '0%';
+        requestAnimationFrame(function () { b.style.transition = ''; });
+      }
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.bar i').forEach(function (b, ix) {
+          setTimeout(function () { b.style.width = (b.dataset.w || 0) + '%'; }, 120 + ix * 110);
+        });
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el, i) {
+      el.style.transitionDelay = ((i % 4) * 70) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    document.querySelectorAll('.bar i').forEach(function (b) { b.style.width = (b.dataset.w || 0) + '%'; });
+  }
+
+  document.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  document.querySelectorAll('.prose pre').forEach(function (pre) {
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = '复制';
+    btn.addEventListener('click', function () {
+      var code = pre.querySelector('code');
+      var text = code ? code.innerText : '';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = '已复制';
+          setTimeout(function () { btn.textContent = '复制'; }, 1400);
+        });
+      }
+    });
+    pre.appendChild(btn);
+  });
+})();
+</script>
+
+</body>
+</html>
